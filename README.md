@@ -2,21 +2,20 @@ Projeto em C++ de esteganografia de imagens para FreeBSD. A implementação prin
 
 ## Estrutura do projeto
 
-text
+```text
 .
-├── analysis/                  Resultados da análise, como gráficos e métricas
-├── bin/                       Executável main
-├── docs/                      Documentação do TCC
-├── obj/                       Arquivos intermediários da compilação (.o)
-├── resources/                 Recursos e arquivos de configuração
-│   ├── image_base/            Base de imagens DIV2K
-│   ├── input_images/          Imagens de entrada
-│   ├── output_histograms/     Histogramas gerados
-│   └── output_images/         Imagens geradas
-├── src/                       Código-fonte principal
-└── Makefile                   Regras de compilação, preparação da base e limpeza
-
-
+├── analysis/                # Resultados da análise, como gráficos e métricas
+├── bin/                     # Executável main
+├── docs/                    # Documentação do TCC
+├── obj/                     # Arquivos intermediários da compilação (.o)
+├── resources/               # Recursos e arquivos de configuração
+│   ├── image_base/          # Base de imagens DIV2K
+│   ├── input_images/        # Imagens de entrada
+│   ├── output_histograms/   # Histogramas gerados
+│   └── output_images/       # Imagens geradas
+├── src/                     # Código-fonte principal
+└── Makefile                 # Regras de compilação, preparação da base e limpeza
+```
 ## Compilação com make
 
 Execute os comandos na raiz do projeto, onde fica o Makefile. No FreeBSD, use gmake para executar os comandos com o GNU Make. A compilação usa C++17 e OpenCV 4, com as opções do OpenCV obtidas via pkg-config. O Makefile seleciona clang++ no FreeBSD e g++ nos demais sistemas.
