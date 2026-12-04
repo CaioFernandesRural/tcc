@@ -1,111 +1,33 @@
-# caio
+Projeto em C++ de esteganografia de imagens para FreeBSD. A implementação principal está em src/fatApp.cpp e usa o método LSB com detecção de bordas pelo filtro de Sobel.
+
+## Estrutura do projeto
+
+text
+.
+├── analysis/                  Resultados da análise, como gráficos e métricas
+├── bin/                       Executável main
+├── docs/                      Documentação do TCC
+├── obj/                       Arquivos intermediários da compilação (.o)
+├── resources/                 Recursos e arquivos de configuração
+│   ├── image_base/            Base de imagens DIV2K
+│   ├── input_images/          Imagens de entrada
+│   ├── output_histograms/     Histogramas gerados
+│   └── output_images/         Imagens geradas
+├── src/                       Código-fonte principal
+└── Makefile                   Regras de compilação, preparação da base e limpeza
 
 
-### FreeBSD
+## Compilação com make
 
-## Estrutura do Projeto
+Execute os comandos na raiz do projeto, onde fica o Makefile. No FreeBSD, use gmake para executar os comandos com o GNU Make. A compilação usa C++17 e OpenCV 4, com as opções do OpenCV obtidas via pkg-config. O Makefile seleciona clang++ no FreeBSD e g++ nos demais sistemas.
 
-1. `archive` códigos-fonte "legados" que foram criados ao longo do projeto e podem conter código útil a ser reciclado.
+| Comando | O que faz |
+| --- | --- |
+| make | Compila os arquivos .cpp de src/ em obj/ e gera o executável bin/main. |
+| make get_imagebase | Baixa com wget e extrai com unzip o conjunto de treinamento em alta resolução da base DIV2K em resources/image_base/. |
+| make prepare_inputs | Copia as imagens PNG da base extraída para resources/input_images/. Execute após make get_imagebase. |
+| make clean | Limpa bin/ e obj/. |
+| make analysis_clean | Remove os gráficos em analysis/plots/ e o arquivo analysis/metrics.csv. |
+| make super_clean | Faz as duas limpezas anteriores e apaga também as imagens de entrada e saída, os histogramas e a base DIV2K baixada. |
 
-2. `bin` arquivos binários de código c++ compilado.
-
-3. `docs` documentos do TCC relacionado a este projeto
-
-4. `resources` recursos utilizados pelo código, como imagens de entrada, de saída e arquivos de configuração
-
-5. `src` código fonte principal do projeto
-
-- `Makefile` responsável por compilar e limpar o projeto
-
-## Makefile (compilação)
-
-Através do Makefile o código é compilado com todas as dependências e flags necessárias automaticamente.
-
-Temos dois diretórios de compiláveis `archive/` e `src/` podemos então compilar cada um deles separadamente com `make archive` e `make src`, respectivamente, ou apenas `make` para compilar tudo.
-
-Os arquivos compilados serão colocados em `bin/` e as imagens em `resources/output_imagens` para limpálos usamos `make clean`.
-
-* Ao usar qualquer comando ``make`` automaticamente `bin/` e `resources/output_imagens` serão criados caso não existam
-
-## fatApp.cpp
-
-Implementação de Esteganografia LSB com utilização de filtro de sobel para detecção de bordas e "tabela de endereçamento" para blocos de pixel.
-
----
-# ✅ Testes a Implementar – Validação Esteganográfica (Principais Métricas)
-
-Este checklist reúne **somente os testes mais importantes e amplamente utilizados** para validar um método de esteganografia de imagens, com base no artigo:
-
-**"Digital Image Steganography Survey and Investigation – Signal Processing, 2023"**
-
----
-
-## 0. Refatorção
-
-- ~~Processamento independente~~
-- ~~Só passar o nome da imagem, sem depender do config~~ (vai lendo o config iterativo)
-- ~~Calcular o tamanho dos blocos de acordo com o tamanho da imagem~~
-- ~~salvar os nomes das imagens de saída com seus Ns iniciais num json~~
-
-## 🧪 1. Testes de Imperceptibilidade
-
-> Avaliam a diferença entre a imagem original e a esteganografada.
-
-- [x] **PSNR (Peak Signal-to-Noise Ratio)**  
-  Medida objetiva de distorção (ideal ≥ 40 dB).
-
-- [x] **SSIM (Structural Similarity Index)**  
-  Compara percepção visual baseada em estrutura (ideal ≥ 0.9).
-
-- [x] **FSIM (Feature Similarity Index)**  
-  Mede similaridade com base em características visuais relevantes.
-
----
-
-## 🔐 2. Testes de Segurança (Esteganálise)
-
-> Avaliam se a imagem esteganografada pode ser detectada.
-
-- [x] **Histogram Analysis**  
-  Verifica visualmente e estatisticamente alterações na distribuição dos pixels.
-
-- [x] **Chi-square Analysis**  
-  Detecta padrões estatísticos típicos de métodos baseados em LSB.
-
-- [x] **RS Analysis (Regular/Singular)**  
-  Teste clássico para avaliar segurança de métodos baseados em bits.
-
----
-
-## 📦 3. Teste de Capacidade
-
-> Avalia quanto de informação é possível esconder sem perder qualidade.
-
-- [x] **Payload Capacity (em bits)**
-- [x] **BPP (Bits per Pixel)**
-
----
-
-## ⏱️ 4. Teste de Robustez (se aplicável)
-
-> Avalia a integridade da mensagem após ataques ou compressões.
-
-- [x] **BER (Bit Error Ratio)**  
-  Compara bit a bit a mensagem original e a extraída.
-
----
-
-## 📌 Recomendação para TCC
-
-Se o seu método **não é robusto**, o mínimo recomendado é:
-
-- ✅ PSNR  
-- ✅ SSIM  
-- ✅ Payload (bits e BPP)  
-- ✅ Histogram + Chi-square ou RS  
-- ✅ SPAM (opcional, mas recomendável)
-
-Essas métricas são suficientes para um TCC bem fundamentado e comparável com o estado da arte.
-
----
-
+Ao ler o Makefile, o GNU Make cria bin/, obj/, resources/output_images/ e resources/output_histograms/ se essas pastas ainda não existirem.

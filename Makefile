@@ -40,7 +40,7 @@ $(OBJPATH)%.o: $(SRCPATH)%.cpp
 
 # Limpar arquivos compilados
 clean:
-	@rm -rf $(BINPATH)* $(OBJPATH)* resources/output_images/* resources/input_images/* resources/output_histograms/*
+	@rm -rf $(BINPATH)* $(OBJPATH)*
 
 analysis_clean:
 	@rm -rf analysis/plots/* analysis/metrics.csv
